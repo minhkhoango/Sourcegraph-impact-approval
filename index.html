@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sourcegraph | Governance Dashboard</title>
+
+    <!-- Add your favicon here -->
+    <link rel="icon" type="image/png" href="favicon.png" />
     
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +47,8 @@
             "nodes": [
               { "id": "Q2hhbmdlc2V0OjEwMQ==", "state": "OPEN", "title": "build: migrate auth-service from log4j to slf4j", "repository": { "name": "github.com/acme-corp/auth-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 8 } } },
               { "id": "Q2hhbmdlc2V0OjEwMg==", "state": "OPEN", "title": "build: migrate billing-service from log4j to slf4j", "repository": { "name": "github.com/acme-corp/billing-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 12 } } },
-              { "id": "Q2hhbmdlc2V0OjEwMw==", "state": "OPEN", "title": "build: migrate user-profile-service from log4j to slf4j", "repository": { "name": "github.com/acme-corp/user-profile-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 5 } } }
+              { "id": "Q2hhbmdlc2V0OjEwMw==", "state": "OPEN", "title": "build: migrate user-profile-service from log4j to slf4j", "repository": { "name": "github.com/acme-corp/user-profile-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 5 } } },
+              { "id": "Q2hhbmdlc2V0OjEwNA==", "state": "OPEN", "title": "build: migrate notification-service from log4j to slf4j", "repository": { "name": "github.com/acme-corp/notification-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 7 } } }
             ], "pageInfo": { "hasNextPage": false, "endCursor": null }
           }
         },
@@ -57,9 +61,9 @@
           "author": "api-deprecation-agent",
           "changesets": {
             "nodes": [
-              { "id": "Q2hhbmdlc2V0OjEwNA==", "state": "MERGED", "title": "refactor: remove v2 billing client from api-gateway", "repository": { "name": "github.com/acme-corp/api-gateway", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 25 } } },
-              { "id": "Q2hhbmdlc2V0OjEwNQ==", "state": "OPEN", "title": "refactor(payments): switch to v3 billing endpoints", "repository": { "name": "github.com/acme-corp/payments-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 48 } } },
-              { "id": "Q2hhbmdlc2V0OjEwNg==", "state": "OPEN", "title": "refactor(security): update monitoring for v3 billing", "repository": { "name": "github.com/acme-corp/security-monitoring", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 15 } } }
+              { "id": "Q2hhbmdlc2V0OjEwNQ==", "state": "MERGED", "title": "refactor: remove v2 billing client from api-gateway", "repository": { "name": "github.com/acme-corp/api-gateway", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 18 } } },
+              { "id": "Q2hhbmdlc2V0OjEwNg==", "state": "OPEN", "title": "refactor(payments): switch to v3 billing endpoints", "repository": { "name": "github.com/acme-corp/payments-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 32 } } },
+              { "id": "Q2hhbmdlc2V0OjEwNw==", "state": "OPEN", "title": "refactor(security): update monitoring for v3 billing", "repository": { "name": "github.com/acme-corp/security-monitoring", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 12 } } }
             ], "pageInfo": { "hasNextPage": false, "endCursor": null }
           }
         },
@@ -72,8 +76,40 @@
           "author": "frontend-platform-team",
           "changesets": {
             "nodes": [
-              { "id": "Q2hhbmdlc2V0OjEwNw==", "state": "MERGED", "title": "feat: upgrade web-app to react 18", "repository": { "name": "github.com/acme-corp/web-app", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 150 } } },
-              { "id": "Q2hhbmdlc2V0OjEwOA==", "state": "MERGED", "title": "feat: upgrade marketing-site to react 18", "repository": { "name": "github.com/acme-corp/marketing-site", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 95 } } }
+              { "id": "Q2hhbmdlc2V0OjEwOA==", "state": "MERGED", "title": "feat: upgrade web-app to react 18", "repository": { "name": "github.com/acme-corp/web-app", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 67 } } },
+              { "id": "Q2hhbmdlc2V0OjEwOQ==", "state": "MERGED", "title": "feat: upgrade marketing-site to react 18", "repository": { "name": "github.com/acme-corp/marketing-site", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 45 } } },
+              { "id": "Q2hhbmdlc2V0OjExMA==", "state": "MERGED", "title": "feat: upgrade admin-dashboard to react 18", "repository": { "name": "github.com/acme-corp/admin-dashboard", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 38 } } }
+            ], "pageInfo": { "hasNextPage": false, "endCursor": null }
+          }
+        },
+        {
+          "id": "Q2FtcGFpZ246NA==",
+          "name": "Implement Zero-Trust Security Model",
+          "description": "Deploy zero-trust architecture across all production environments with mandatory authentication, authorization, and encryption for all service-to-service communications.",
+          "url": "#",
+          "state": "OPEN",
+          "author": "security-team",
+          "changesets": {
+            "nodes": [
+              { "id": "Q2hhbmdlc2V0OjExMQ==", "state": "OPEN", "title": "feat(security): implement mTLS for service mesh", "repository": { "name": "github.com/acme-corp/service-mesh", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 23 } } },
+              { "id": "Q2hhbmdlc2V0OjExMg==", "state": "OPEN", "title": "feat(auth): add OAuth2 JWT validation middleware", "repository": { "name": "github.com/acme-corp/auth-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 31 } } },
+              { "id": "Q2hhbmdlc2V0OjExMw==", "state": "OPEN", "title": "feat(monitoring): add security event logging", "repository": { "name": "github.com/acme-corp/security-monitoring", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 19 } } },
+              { "id": "Q2hhbmdlc2V0OjExNA==", "state": "OPEN", "title": "feat(gateway): enforce zero-trust policies", "repository": { "name": "github.com/acme-corp/api-gateway", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 42 } } },
+              { "id": "Q2hhbmdlc2V0OjExNQ==", "state": "OPEN", "title": "feat(loadbalancer): add security headers", "repository": { "name": "github.com/acme-corp/load-balancer", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 15 } } }
+            ], "pageInfo": { "hasNextPage": false, "endCursor": null }
+          }
+        },
+        {
+          "id": "Q2FtcGFpZ246NQ==",
+          "name": "Database Performance Optimization",
+          "description": "Optimize database queries and implement connection pooling across all microservices to improve response times and reduce database load during peak traffic.",
+          "url": "#",
+          "state": "OPEN",
+          "author": "platform-engineering",
+          "changesets": {
+            "nodes": [
+              { "id": "Q2hhbmdlc2V0OjExNg==", "state": "OPEN", "title": "perf(db): add connection pooling to user-service", "repository": { "name": "github.com/acme-corp/user-profile-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 8 } } },
+              { "id": "Q2hhbmdlc2V0OjExNw==", "state": "OPEN", "title": "perf(db): optimize billing queries with indexes", "repository": { "name": "github.com/acme-corp/billing-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 14 } } }
             ], "pageInfo": { "hasNextPage": false, "endCursor": null }
           }
         }
@@ -123,6 +159,88 @@
         </span>
       );
 
+      // Toast notification component for approvals
+      const Toast = ({ message, isVisible, onClose }) => (
+        <div className={`fixed top-4 right-4 z-50 transition-all duration-500 ease-in-out ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
+        }`}>
+          <div className="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2">
+            <Icons.Check />
+            <span className="font-medium">{message}</span>
+          </div>
+        </div>
+      );
+
+      // Modal component for request changes
+      const Modal = ({ isOpen, onClose, onSubmit, campaignName }) => {
+        const [comment, setComment] = useState('');
+
+        const handleSubmit = () => {
+          if (comment.trim()) {
+            onSubmit(comment);
+            setComment('');
+          }
+        };
+
+        if (!isOpen) return null;
+
+        return (
+          <div className="fixed inset-0 z-50 overflow-y-auto">
+            <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+              {/* Background overlay */}
+              <div 
+                className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+                onClick={onClose}
+              ></div>
+
+              {/* Modal panel */}
+              <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                  <div className="sm:flex sm:items-start">
+                    <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 sm:mx-0 sm:h-10 sm:w-10">
+                      <Icons.Warning />
+                    </div>
+                    <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                      <h3 className="text-lg leading-6 font-medium text-gray-900">
+                        Request Changes
+                      </h3>
+                      <div className="mt-2">
+                        <p className="text-sm text-gray-500 mb-4">
+                          Please provide feedback for: <span className="font-medium text-gray-700">{campaignName}</span>
+                        </p>
+                        <textarea
+                          rows="4"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Enter your feedback here..."
+                          value={comment}
+                          onChange={(e) => setComment(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                  <button
+                    type="button"
+                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto sm:text-sm"
+                    onClick={handleSubmit}
+                  >
+                    Comment
+                  </button>
+                  <button
+                    type="button"
+                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                    onClick={onClose}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
       // --- CORE UI COMPONENTS ---
 
       // The main layout shell with a persistent header.
@@ -167,7 +285,7 @@
                 <h3 className="text-lg font-semibold text-gray-800 truncate">{campaign.name}</h3>
                 <Badge colorClass={stateColors[campaign.state] || 'bg-gray-200'}>{campaign.state}</Badge>
               </div>
-              <p className="text-gray-600 text-sm mb-4 h-10">{campaign.description}</p>
+              <p className="text-gray-600 text-sm mb-9 h-10">{campaign.description}</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2 text-sm text-gray-500">
                   <Badge>{totalChangesets} Changesets</Badge>
@@ -183,7 +301,7 @@
       };
 
       // The "money" component: header for the review page.
-      const ReviewHeader = ({ campaign }) => {
+      const ReviewHeader = ({ campaign, onApprove, onRequestChanges }) => {
         const totalChangesets = campaign.changesets.nodes.length;
         const totalRepos = new Set(campaign.changesets.nodes.map(c => c.repository.name)).size;
         const totalFileDiffs = campaign.changesets.nodes.reduce((sum, c) => sum + c.diff.fileDiffs.totalCount, 0);
@@ -201,8 +319,18 @@
                 <p className="text-sm text-gray-500 mt-1">Authored by: <span className="font-medium text-gray-700">{campaign.author}</span></p>
               </div>
               <div className="flex space-x-2 mt-4 md:mt-0">
-                <button className="px-4 py-2 bg-slate-200 text-slate-800 text-sm font-medium rounded-md hover:bg-slate-300">Request Changes</button>
-                <button className="px-6 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 shadow-sm">Approve Batch Change</button>
+                <button 
+                  onClick={onRequestChanges}
+                  className="px-4 py-2 bg-slate-200 text-slate-800 text-sm font-medium rounded-md hover:bg-slate-300"
+                >
+                  Request Changes
+                </button>
+                <button 
+                  onClick={onApprove}
+                  className="px-6 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 shadow-sm"
+                >
+                  Approve Batch Change
+                </button>
               </div>
             </div>
 
@@ -300,17 +428,67 @@
       );
 
       // The detail page for reviewing a single campaign.
-      const ReviewPage = ({ campaign, onBack }) => (
-        <div>
-          <div className="mb-4">
-            <a href="#/" onClick={(e) => { e.preventDefault(); onBack(); }} className="text-sm text-indigo-600 hover:text-indigo-800">
-              &larr; Back to Dashboard
-            </a>
+      const ReviewPage = ({ campaign, onBack, onCampaignComplete }) => {
+        const [showModal, setShowModal] = useState(false);
+        const [showToast, setShowToast] = useState(false);
+
+        const handleApprove = () => {
+          setShowToast(true);
+          setTimeout(() => {
+            setShowToast(false);
+            setTimeout(() => {
+              onCampaignComplete(campaign.id);
+            }, 500); // Wait for toast animation to complete
+          }, 2000); // Show toast for 2 seconds
+        };
+
+        const handleRequestChanges = () => {
+          setShowModal(true);
+        };
+
+        const handleModalClose = () => {
+          setShowModal(false);
+        };
+
+        const handleCommentSubmit = (comment) => {
+          setShowModal(false);
+          // Simulate processing time
+          setTimeout(() => {
+            onCampaignComplete(campaign.id);
+          }, 300);
+        };
+
+        return (
+          <div>
+            <div className="mb-4">
+              <a href="#/" onClick={(e) => { e.preventDefault(); onBack(); }} className="text-sm text-indigo-600 hover:text-indigo-800">
+                &larr; Back to Dashboard
+              </a>
+            </div>
+            <ReviewHeader 
+              campaign={campaign} 
+              onApprove={handleApprove}
+              onRequestChanges={handleRequestChanges}
+            />
+            <ChangesetList changesets={campaign.changesets.nodes} />
+            
+            {/* Toast notification */}
+            <Toast 
+              message="Campaign Approved!" 
+              isVisible={showToast} 
+              onClose={() => setShowToast(false)} 
+            />
+            
+            {/* Request Changes Modal */}
+            <Modal 
+              isOpen={showModal}
+              onClose={handleModalClose}
+              onSubmit={handleCommentSubmit}
+              campaignName={campaign.name}
+            />
           </div>
-          <ReviewHeader campaign={campaign} />
-          <ChangesetList changesets={campaign.changesets.nodes} />
-        </div>
-      );
+        );
+      };
       
       // --- MAIN APP COMPONENT ---
       // This is the root of our application. It handles routing and data fetching.
@@ -363,6 +541,13 @@
         const handleBackToDashboard = () => {
           window.location.hash = '#/';
         };
+
+        const handleCampaignComplete = (campaignId) => {
+          // Remove the campaign from the list
+          setCampaigns(prevCampaigns => prevCampaigns.filter(c => c.id !== campaignId));
+          // Navigate back to dashboard
+          handleBackToDashboard();
+        };
         
         // Find the currently selected campaign based on the route ID.
         const selectedCampaign = useMemo(() => {
@@ -382,7 +567,11 @@
 
         const renderPage = () => {
             if (route.path === 'review' && selectedCampaign) {
-                return <ReviewPage campaign={selectedCampaign} onBack={handleBackToDashboard} />;
+                return <ReviewPage 
+                  campaign={selectedCampaign} 
+                  onBack={handleBackToDashboard} 
+                  onCampaignComplete={handleCampaignComplete}
+                />;
             }
             // Default to the dashboard
             return <DashboardPage campaigns={campaigns} onReview={handleReview} />;
