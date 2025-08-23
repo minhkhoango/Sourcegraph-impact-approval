@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sourcegraph | Governance Dashboard</title>
+    <title>Sourcegraph | Batch Changes Governance</title>
 
     <!-- Add your favicon here -->
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -30,12 +30,10 @@
     <!-- 
       MOCK DATA SCRIPT
       This script tag holds our mock JSON data.
-      In a real app, this would come from a network request.
-      For this MVP, embedding it here makes the entire project a single, portable file.
     -->
     <script type="application/json" id="mock-api-data">
     {
-      "campaigns": [
+      "batchChanges": [
         {
           "id": "Q2FtcGFpZ246MQ==",
           "name": "Migrate from Log4j to SLF4J",
@@ -64,21 +62,6 @@
               { "id": "Q2hhbmdlc2V0OjEwNQ==", "state": "MERGED", "title": "refactor: remove v2 billing client from api-gateway", "repository": { "name": "github.com/acme-corp/api-gateway", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 18 } } },
               { "id": "Q2hhbmdlc2V0OjEwNg==", "state": "OPEN", "title": "refactor(payments): switch to v3 billing endpoints", "repository": { "name": "github.com/acme-corp/payments-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 32 } } },
               { "id": "Q2hhbmdlc2V0OjEwNw==", "state": "OPEN", "title": "refactor(security): update monitoring for v3 billing", "repository": { "name": "github.com/acme-corp/security-monitoring", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 12 } } }
-            ], "pageInfo": { "hasNextPage": false, "endCursor": null }
-          }
-        },
-        {
-          "id": "Q2FtcGFpZ246Mw==",
-          "name": "Upgrade React to v18",
-          "description": "Perform organization-wide upgrade of React to v18 to enable concurrent features and improve performance.",
-          "url": "#",
-          "state": "CLOSED",
-          "author": "frontend-platform-team",
-          "changesets": {
-            "nodes": [
-              { "id": "Q2hhbmdlc2V0OjEwOA==", "state": "MERGED", "title": "feat: upgrade web-app to react 18", "repository": { "name": "github.com/acme-corp/web-app", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 67 } } },
-              { "id": "Q2hhbmdlc2V0OjEwOQ==", "state": "MERGED", "title": "feat: upgrade marketing-site to react 18", "repository": { "name": "github.com/acme-corp/marketing-site", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 45 } } },
-              { "id": "Q2hhbmdlc2V0OjExMA==", "state": "MERGED", "title": "feat: upgrade admin-dashboard to react 18", "repository": { "name": "github.com/acme-corp/admin-dashboard", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 38 } } }
             ], "pageInfo": { "hasNextPage": false, "endCursor": null }
           }
         },
@@ -112,26 +95,34 @@
               { "id": "Q2hhbmdlc2V0OjExNw==", "state": "OPEN", "title": "perf(db): optimize billing queries with indexes", "repository": { "name": "github.com/acme-corp/billing-service", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 14 } } }
             ], "pageInfo": { "hasNextPage": false, "endCursor": null }
           }
+        },
+        {
+          "id": "Q2FtcGFpZ246Mw==",
+          "name": "Upgrade React to v18",
+          "description": "Perform organization-wide upgrade of React to v18 to enable concurrent features and improve performance.",
+          "url": "#",
+          "state": "CLOSED",
+          "author": "frontend-platform-team",
+          "changesets": {
+            "nodes": [
+              { "id": "Q2hhbmdlc2V0OjEwOA==", "state": "MERGED", "title": "feat: upgrade web-app to react 18", "repository": { "name": "github.com/acme-corp/web-app", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 67 } } },
+              { "id": "Q2hhbmdlc2V0OjEwOQ==", "state": "MERGED", "title": "feat: upgrade marketing-site to react 18", "repository": { "name": "github.com/acme-corp/marketing-site", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 45 } } },
+              { "id": "Q2hhbmdlc2V0OjExMA==", "state": "MERGED", "title": "feat: upgrade admin-dashboard to react 18", "repository": { "name": "github.com/acme-corp/admin-dashboard", "url": "#" }, "externalURL": { "url": "#" }, "diff": { "fileDiffs": { "nodes": [], "totalCount": 38 } } }
+            ], "pageInfo": { "hasNextPage": false, "endCursor": null }
+          }
         }
       ]
     }
     </script>
     
-    <!-- 
-      MAIN REACT APPLICATION SCRIPT
-      This is where the entire application logic lives.
-      Using type="text/babel" tells the Babel script to transpile this JSX code.
-    -->
     <script type="text/babel">
       const { useState, useEffect, useMemo } = React;
 
       // --- CONFIGURATION VARIABLES ---
-      // These are variables you can easily change to tweak the demo.
-      const MOCK_API_LATENCY_MS = 500; // Simulate network delay for realism
-      const SENSITIVE_DIRECTORIES = ['security', 'billing', 'auth']; // Keywords for the "Risk Analysis" feature
+      const MOCK_API_LATENCY_MS = 500;
+      const SENSITIVE_DIRECTORIES = ['security', 'billing', 'auth'];
 
       // --- ICON COMPONENTS ---
-      // Self-contained SVG icons to avoid external dependencies.
       const Icons = {
         Warning: () => (
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
@@ -143,24 +134,16 @@
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
           </svg>
         ),
-        Code: () => (
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
-        )
       };
 
       // --- UI HELPER COMPONENTS ---
-
-      // A simple colored badge for displaying status or stats.
       const Badge = ({ children, colorClass = 'bg-slate-200 text-slate-700' }) => (
         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${colorClass}`}>
           {children}
         </span>
       );
 
-      // Toast notification component for approvals
-      const Toast = ({ message, isVisible, onClose }) => (
+      const Toast = ({ message, isVisible }) => (
         <div className={`fixed top-4 right-4 z-50 transition-all duration-500 ease-in-out ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
         }`}>
@@ -171,69 +154,30 @@
         </div>
       );
 
-      // Modal component for request changes
-      const Modal = ({ isOpen, onClose, onSubmit, campaignName }) => {
+      const Modal = ({ isOpen, onClose, onSubmit, batchChangeName }) => {
         const [comment, setComment] = useState('');
-
         const handleSubmit = () => {
           if (comment.trim()) {
             onSubmit(comment);
             setComment('');
           }
         };
-
         if (!isOpen) return null;
-
         return (
           <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-              {/* Background overlay */}
-              <div 
-                className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
-                onClick={onClose}
-              ></div>
-
-              {/* Modal panel */}
-              <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div className="flex items-center justify-center min-h-screen">
+              <div className="fixed inset-0 bg-gray-500 bg-opacity-75" onClick={onClose}></div>
+              <div className="inline-block bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:max-w-lg sm:w-full">
                 <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-                  <div className="sm:flex sm:items-start">
-                    <div className="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 sm:mx-0 sm:h-10 sm:w-10">
-                      <Icons.Warning />
-                    </div>
-                    <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
-                      <h3 className="text-lg leading-6 font-medium text-gray-900">
-                        Request Changes
-                      </h3>
-                      <div className="mt-2">
-                        <p className="text-sm text-gray-500 mb-4">
-                          Please provide feedback for: <span className="font-medium text-gray-700">{campaignName}</span>
-                        </p>
-                        <textarea
-                          rows="4"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                          placeholder="Enter your feedback here..."
-                          value={comment}
-                          onChange={(e) => setComment(e.target.value)}
-                        />
-                      </div>
-                    </div>
+                  <h3 className="text-lg leading-6 font-medium text-gray-900">Request Changes</h3>
+                  <div className="mt-2">
+                    <p className="text-sm text-gray-500 mb-4">Feedback for: <span className="font-medium text-gray-700">{batchChangeName}</span></p>
+                    <textarea rows="4" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Enter your feedback here..." value={comment} onChange={(e) => setComment(e.target.value)} />
                   </div>
                 </div>
                 <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-                  <button
-                    type="button"
-                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto sm:text-sm"
-                    onClick={handleSubmit}
-                  >
-                    Comment
-                  </button>
-                  <button
-                    type="button"
-                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-                    onClick={onClose}
-                  >
-                    Cancel
-                  </button>
+                  <button type="button" className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 sm:ml-3 sm:w-auto sm:text-sm" onClick={handleSubmit}>Comment</button>
+                  <button type="button" className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onClick={onClose}>Cancel</button>
                 </div>
               </div>
             </div>
@@ -242,8 +186,6 @@
       };
 
       // --- CORE UI COMPONENTS ---
-
-      // The main layout shell with a persistent header.
       const Layout = ({ children }) => (
         <div className="min-h-screen bg-slate-100">
           <header className="bg-gray-800 text-white shadow-md">
@@ -252,7 +194,7 @@
                 <div className="flex items-center">
                   <span className="font-bold text-xl">Sourcegraph</span>
                   <span className="mx-2 text-gray-500">/</span>
-                  <span className="text-gray-300">Governance Dashboard</span>
+                  <span className="text-gray-300">Batch Changes</span>
                 </div>
                 <div className="flex items-center">
                   <span className="text-sm text-gray-400 mr-3 hidden sm:block">VP of Engineering</span>
@@ -261,81 +203,51 @@
               </div>
             </div>
           </header>
-          <main>
-            <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-              {children}
-            </div>
-          </main>
+          <main><div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">{children}</div></main>
         </div>
       );
 
-      // The card component for each campaign on the dashboard.
-      const DashboardCard = ({ campaign, onReview }) => {
-        const stateColors = {
-          OPEN: 'bg-blue-100 text-blue-800',
-          CLOSED: 'bg-red-100 text-red-800',
-          MERGED: 'bg-purple-100 text-purple-800',
-        };
-        const totalChangesets = campaign.changesets.nodes.length;
-        
+      const DashboardCard = ({ batchChange, onReview }) => {
+        const stateColors = { OPEN: 'bg-blue-100 text-blue-800', CLOSED: 'bg-red-100 text-red-800', MERGED: 'bg-purple-100 text-purple-800' };
+        const totalChangesets = batchChange.changesets.nodes.length;
         return (
           <div className="bg-white shadow-md rounded-lg overflow-hidden transition-all hover:shadow-xl">
             <div className="p-6">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-800 truncate">{campaign.name}</h3>
-                <Badge colorClass={stateColors[campaign.state] || 'bg-gray-200'}>{campaign.state}</Badge>
+                <h3 className="text-lg font-semibold text-gray-800 truncate">{batchChange.name}</h3>
+                <Badge colorClass={stateColors[batchChange.state]}>{batchChange.state}</Badge>
               </div>
-              <p className="text-gray-600 text-sm mb-9 h-10">{campaign.description}</p>
+              <p className="text-gray-600 text-sm mb-9 h-10">{batchChange.description}</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2 text-sm text-gray-500">
                   <Badge>{totalChangesets} Changesets</Badge>
-                  <Badge>By: {campaign.author}</Badge>
+                  <Badge>By: {batchChange.author}</Badge>
                 </div>
-                <a href={`#/review/${campaign.id}`} onClick={(e) => { e.preventDefault(); onReview(campaign.id); }} className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                  Review
-                </a>
+                <a href={`#/review/${batchChange.id}`} onClick={(e) => { e.preventDefault(); onReview(batchChange.id); }} className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">Review</a>
               </div>
             </div>
           </div>
         );
       };
 
-      // The "money" component: header for the review page.
-      const ReviewHeader = ({ campaign, onApprove, onRequestChanges }) => {
-        const totalChangesets = campaign.changesets.nodes.length;
-        const totalRepos = new Set(campaign.changesets.nodes.map(c => c.repository.name)).size;
-        const totalFileDiffs = campaign.changesets.nodes.reduce((sum, c) => sum + c.diff.fileDiffs.totalCount, 0);
-
-        // Simple logic to check for sensitive directory changes.
-        const sensitiveChange = campaign.changesets.nodes.some(c => 
-          SENSITIVE_DIRECTORIES.some(dir => c.repository.name.includes(dir))
-        );
-
+      const ReviewHeader = ({ batchChange, onApprove, onRequestChanges }) => {
+        const totalChangesets = batchChange.changesets.nodes.length;
+        const totalRepos = new Set(batchChange.changesets.nodes.map(c => c.repository.name)).size;
+        const totalFileDiffs = batchChange.changesets.nodes.reduce((sum, c) => sum + c.diff.fileDiffs.totalCount, 0);
+        const sensitiveChange = batchChange.changesets.nodes.some(c => SENSITIVE_DIRECTORIES.some(dir => c.repository.name.includes(dir)));
         return (
           <div className="bg-white p-6 rounded-lg shadow-md mb-6">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">{campaign.name}</h2>
-                <p className="text-sm text-gray-500 mt-1">Authored by: <span className="font-medium text-gray-700">{campaign.author}</span></p>
+                <h2 className="text-2xl font-bold text-gray-900">{batchChange.name}</h2>
+                <p className="text-sm text-gray-500 mt-1">Authored by: <span className="font-medium text-gray-700">{batchChange.author}</span></p>
               </div>
               <div className="flex space-x-2 mt-4 md:mt-0">
-                <button 
-                  onClick={onRequestChanges}
-                  className="px-4 py-2 bg-slate-200 text-slate-800 text-sm font-medium rounded-md hover:bg-slate-300"
-                >
-                  Request Changes
-                </button>
-                <button 
-                  onClick={onApprove}
-                  className="px-6 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 shadow-sm"
-                >
-                  Approve Batch Change
-                </button>
+                <button onClick={onRequestChanges} className="px-4 py-2 bg-slate-200 text-slate-800 text-sm font-medium rounded-md hover:bg-slate-300">Request Changes</button>
+                <button onClick={onApprove} className="px-6 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 shadow-sm">Approve Batch Change</button>
               </div>
             </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-b border-gray-200 py-6">
-              {/* Blast Radius Section */}
               <div>
                 <h4 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Blast Radius</h4>
                 <div className="mt-2 space-y-2">
@@ -344,22 +256,14 @@
                   <p className="text-xl font-semibold text-gray-800">{totalFileDiffs} Files Changed</p>
                 </div>
               </div>
-              {/* Risk Analysis Section */}
               <div className="md:col-span-2">
                 <h4 className="text-sm font-medium text-gray-500 uppercase tracking-wider">Risk Analysis</h4>
                 <div className="mt-2 space-y-2 text-sm">
                   <div className="flex items-center">
                     {sensitiveChange ? <Icons.Warning /> : <Icons.Check />}
-                    <span className="ml-2 text-gray-700">
-                      {sensitiveChange 
-                        ? 'Changes detected in sensitive directories.' 
-                        : 'No changes in sensitive directories.'}
-                    </span>
+                    <span className="ml-2 text-gray-700">{sensitiveChange ? 'Changes detected in sensitive directories.' : 'No changes in sensitive directories.'}</span>
                   </div>
-                   <div className="flex items-center">
-                    <Icons.Check />
-                    <span className="ml-2 text-gray-700">No new critical vulnerabilities introduced.</span>
-                  </div>
+                  <div className="flex items-center"><Icons.Check /><span className="ml-2 text-gray-700">No new critical vulnerabilities introduced.</span></div>
                 </div>
               </div>
             </div>
@@ -367,224 +271,127 @@
         );
       };
       
-      // The list of individual pull requests on the review page.
       const ChangesetList = ({ changesets }) => {
-        const stateColors = {
-          OPEN: 'bg-blue-500',
-          CLOSED: 'bg-red-500',
-          MERGED: 'bg-purple-500',
-        };
-
+        const stateColors = { OPEN: 'bg-blue-500', CLOSED: 'bg-red-500', MERGED: 'bg-purple-500' };
         return (
           <div className="bg-white shadow-md rounded-lg overflow-hidden">
             <div className="p-6">
-               <h3 className="text-lg font-medium text-gray-900 mb-4">Changesets ({changesets.length})</h3>
-               <div className="overflow-x-auto">
-                 <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                        <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
-                        <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Repository</th>
-                        <th scope="col" className="relative px-6 py-3"><span className="sr-only">View</span></th>
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Changesets ({changesets.length})</h3>
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Repository</th>
+                      <th className="relative px-6 py-3"><span className="sr-only">View</span></th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {changesets.map(cs => (
+                      <tr key={cs.id}>
+                        <td className="px-6 py-4"><span className="flex items-center text-sm text-gray-700"><span className={`h-2.5 w-2.5 rounded-full mr-2 ${stateColors[cs.state]}`}></span>{cs.state}</span></td>
+                        <td className="px-6 py-4 text-sm text-gray-800">{cs.title}</td>
+                        <td className="px-6 py-4 text-sm text-gray-500">{cs.repository.name}</td>
+                        <td className="px-6 py-4 text-right text-sm font-medium"><a href={cs.externalURL.url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-900">View PR</a></td>
                       </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
-                      {changesets.map(cs => (
-                        <tr key={cs.id}>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="flex items-center text-sm text-gray-700">
-                              <span className={`h-2.5 w-2.5 rounded-full mr-2 ${stateColors[cs.state]}`}></span>
-                              {cs.state}
-                            </span>
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{cs.title}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{cs.repository.name}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <a href={cs.externalURL.url} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-indigo-900">View PR</a>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                 </table>
-               </div>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         );
       };
 
       // --- PAGE COMPONENTS ---
-
-      // The main dashboard page showing all campaigns.
-      const DashboardPage = ({ campaigns, onReview }) => (
+      const DashboardPage = ({ batchChanges, onReview }) => (
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-6">Pending High-Impact Approvals</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-6">Open Batch Changes</h1>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {campaigns.filter(c => c.state === 'OPEN').map(campaign => (
-              <DashboardCard key={campaign.id} campaign={campaign} onReview={onReview} />
+            {batchChanges.filter(c => c.state === 'OPEN').map(bc => (
+              <DashboardCard key={bc.id} batchChange={bc} onReview={onReview} />
             ))}
           </div>
         </div>
       );
 
-      // The detail page for reviewing a single campaign.
-      const ReviewPage = ({ campaign, onBack, onCampaignComplete }) => {
+      const ReviewPage = ({ batchChange, onBack, onBatchChangeComplete }) => {
         const [showModal, setShowModal] = useState(false);
         const [showToast, setShowToast] = useState(false);
-
         const handleApprove = () => {
           setShowToast(true);
           setTimeout(() => {
             setShowToast(false);
-            setTimeout(() => {
-              onCampaignComplete(campaign.id);
-            }, 500); // Wait for toast animation to complete
-          }, 2000); // Show toast for 2 seconds
+            setTimeout(() => onBatchChangeComplete(batchChange.id), 500);
+          }, 2000);
         };
-
-        const handleRequestChanges = () => {
-          setShowModal(true);
-        };
-
-        const handleModalClose = () => {
-          setShowModal(false);
-        };
-
         const handleCommentSubmit = (comment) => {
           setShowModal(false);
-          // Simulate processing time
-          setTimeout(() => {
-            onCampaignComplete(campaign.id);
-          }, 300);
+          setTimeout(() => onBatchChangeComplete(batchChange.id), 300);
         };
-
         return (
           <div>
-            <div className="mb-4">
-              <a href="#/" onClick={(e) => { e.preventDefault(); onBack(); }} className="text-sm text-indigo-600 hover:text-indigo-800">
-                &larr; Back to Dashboard
-              </a>
-            </div>
-            <ReviewHeader 
-              campaign={campaign} 
-              onApprove={handleApprove}
-              onRequestChanges={handleRequestChanges}
-            />
-            <ChangesetList changesets={campaign.changesets.nodes} />
-            
-            {/* Toast notification */}
-            <Toast 
-              message="Campaign Approved!" 
-              isVisible={showToast} 
-              onClose={() => setShowToast(false)} 
-            />
-            
-            {/* Request Changes Modal */}
-            <Modal 
-              isOpen={showModal}
-              onClose={handleModalClose}
-              onSubmit={handleCommentSubmit}
-              campaignName={campaign.name}
-            />
+            <div className="mb-4"><a href="#/" onClick={(e) => { e.preventDefault(); onBack(); }} className="text-sm text-indigo-600 hover:text-indigo-800">&larr; Back to Dashboard</a></div>
+            <ReviewHeader batchChange={batchChange} onApprove={handleApprove} onRequestChanges={() => setShowModal(true)} />
+            <ChangesetList changesets={batchChange.changesets.nodes} />
+            <Toast message="Batch Change Approved!" isVisible={showToast} />
+            <Modal isOpen={showModal} onClose={() => setShowModal(false)} onSubmit={handleCommentSubmit} batchChangeName={batchChange.name} />
           </div>
         );
       };
       
       // --- MAIN APP COMPONENT ---
-      // This is the root of our application. It handles routing and data fetching.
       const App = () => {
-        // --- STATE MANAGEMENT ---
-        const [campaigns, setCampaigns] = useState([]);
+        const [batchChanges, setBatchChanges] = useState([]);
         const [isLoading, setIsLoading] = useState(true);
-        // This state determines which page is shown. It's derived from the URL hash.
         const [route, setRoute] = useState({ path: 'dashboard', id: null });
 
-        // --- DATA FETCHING ---
-        // This effect runs once on component mount to simulate fetching data.
         useEffect(() => {
-          // A simple timeout to simulate network latency for a more realistic feel.
           setTimeout(() => {
             const data = JSON.parse(document.getElementById('mock-api-data').textContent);
-            setCampaigns(data.campaigns);
+            setBatchChanges(data.batchChanges);
             setIsLoading(false);
           }, MOCK_API_LATENCY_MS);
         }, []);
 
-        // --- ROUTING ---
-        // This effect handles our simple hash-based routing.
-        // It listens for changes to the URL hash and updates the `route` state.
         useEffect(() => {
           const handleHashChange = () => {
-            const hash = window.location.hash.slice(2); // Remove '#/'
+            const hash = window.location.hash.slice(2);
             const [path, id] = hash.split('/');
-            
-            if (path === 'review' && id) {
-              setRoute({ path: 'review', id });
-            } else {
-              setRoute({ path: 'dashboard', id: null });
-            }
+            setRoute({ path: (path === 'review' && id) ? 'review' : 'dashboard', id });
           };
-
-          // Listen for hash changes and also run once on initial load.
           window.addEventListener('hashchange', handleHashChange);
           handleHashChange();
-
-          // Cleanup listener on component unmount.
           return () => window.removeEventListener('hashchange', handleHashChange);
         }, []);
 
-        // --- NAVIGATION HANDLERS ---
-        const handleReview = (campaignId) => {
-          window.location.hash = `#/review/${campaignId}`;
-        };
-
-        const handleBackToDashboard = () => {
-          window.location.hash = '#/';
-        };
-
-        const handleCampaignComplete = (campaignId) => {
-          // Remove the campaign from the list
-          setCampaigns(prevCampaigns => prevCampaigns.filter(c => c.id !== campaignId));
-          // Navigate back to dashboard
+        const handleReview = (id) => { window.location.hash = `#/review/${id}`; };
+        const handleBackToDashboard = () => { window.location.hash = '#/'; };
+        const handleBatchChangeComplete = (id) => {
+          setBatchChanges(prev => prev.filter(c => c.id !== id));
           handleBackToDashboard();
         };
         
-        // Find the currently selected campaign based on the route ID.
-        const selectedCampaign = useMemo(() => {
-            if (route.path !== 'review' || !route.id) return null;
-            return campaigns.find(c => c.id === route.id);
-        }, [route, campaigns]);
+        const selectedBatchChange = useMemo(() => {
+            return (route.path === 'review' && route.id) ? batchChanges.find(c => c.id === route.id) : null;
+        }, [route, batchChanges]);
 
-
-        // --- RENDER LOGIC ---
         if (isLoading) {
-          return (
-            <div className="flex justify-center items-center h-screen">
-              <p className="text-gray-500">Loading Governance Dashboard...</p>
-            </div>
-          );
+          return <div className="flex justify-center items-center h-screen"><p className="text-gray-500">Loading Batch Changes...</p></div>;
         }
-
-        const renderPage = () => {
-            if (route.path === 'review' && selectedCampaign) {
-                return <ReviewPage 
-                  campaign={selectedCampaign} 
-                  onBack={handleBackToDashboard} 
-                  onCampaignComplete={handleCampaignComplete}
-                />;
-            }
-            // Default to the dashboard
-            return <DashboardPage campaigns={campaigns} onReview={handleReview} />;
-        };
 
         return (
           <Layout>
-            {renderPage()}
+            {route.path === 'review' && selectedBatchChange ? (
+              <ReviewPage batchChange={selectedBatchChange} onBack={handleBackToDashboard} onBatchChangeComplete={handleBatchChangeComplete} />
+            ) : (
+              <DashboardPage batchChanges={batchChanges} onReview={handleReview} />
+            )}
           </Layout>
         );
       };
 
-      // --- RENDER THE APP ---
       const container = document.getElementById('root');
       const root = ReactDOM.createRoot(container);
       root.render(<App />);
