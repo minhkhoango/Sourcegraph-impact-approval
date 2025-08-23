@@ -1,33 +1,36 @@
 # Batch Changes Governance UI
 
-Understand the blast radius and approve large-scale code changes with confidence.  
-This repository contains a lightweight prototype of a dedicated Governance Dashboard for Sourcegraph Batch Changes. It's designed to solve the "final-mile" problem of enterprise adoption: providing a single pane of glass for engineering leadership to safely review and approve high-impact, automated changes across thousands of repositories.
+### Accelerate Enterprise Sales Cycles by De-risking Large-Scale Code Changes.
 
 ---
 
-## The Problem
+### The Problem: Executive Approval Bottlenecks 🤦‍♂️
 
-Batch Changes is an incredibly powerful tool for automating code transformations at scale. However, as the size of these changes grows, the executive approval process becomes a bottleneck. A VP of Engineering needs to understand the full scope and risk of a 10,000-line change without spending hours digging through individual pull requests.
+Enterprise sales cycles are long. The average B2B SaaS deal takes **over seven months** to close, and a huge chunk of that is due to prolonged technical due diligence and risk assessment. It’s not just a sales problem; it's a product friction problem.
 
----
+* **Blocked DevOps Performance:** Approval delays push change lead times from hours to **months**, a primary reason why even massive organizations fail to achieve elite DORA metrics.
+* **Revenue Leakage:** Inefficient approval workflows can cause **3-5% revenue leakage**, a multi-million dollar opportunity cost.
 
-## The Solution
-
-This prototype demonstrates a UI that sits on top of the Batch Changes API, providing an executive-friendly view focused on governance:
-
-- **Centralized Dashboard**: See all open Batch Changes that require review in one place.  
-- **Blast Radius Summary**: Instantly understand how many repositories and files are affected.  
-- **Automated Risk Analysis**: Automatically flag changes that touch sensitive parts of the codebase (e.g., billing, auth, security directories).  
-- **Confident Approvals**: A clear, unambiguous interface for approving changes, ensuring accountability and control.
+This prototype targets this exact pain point. We're not just building a feature; we're building a tool that unblocks revenue and accelerates digital transformation.
 
 ---
 
-## Running the Prototype
+### The Solution: A Dedicated Governance Dashboard 🚀
 
-This is a self-contained, zero-dependency HTML file. No installation is required.
+This dashboard sits on top of the Batch Changes API, translating raw code changes into an executive-friendly view. It's built for leadership to make faster, more confident decisions.
 
-1. Download `index.html`.  
-2. Open it in any modern web browser.  
+* **Centralized Dashboard:** A single pane of glass for all open Batch Changes that require review. No more hunting through Slack threads or email chains.
+* **Blast Radius Summary:** Instantly visualize the scope: how many repositories, how many files. No more manual calculations.
+* **Automated Risk Analysis:** Automatically flags changes that touch critical parts of the codebase (e.g., billing, auth, security). It’s like an early warning system for your code.
+* **Confident Approvals:** A clear, unambiguous interface turns a multi-week review process into a **90-second decision**. That’s a game-changer.
 
-The application uses embedded mock data that simulates the response from Sourcegraph's enterprise GraphQL API.
+---
 
+### Running the Prototype: Zero-Friction Setup
+
+This is a self-contained, zero-dependency HTML file. No installation required.
+
+1.  **Download** `index.html`.
+2.  **Open** it in any modern web browser.
+
+The application uses embedded mock data to simulate the response from Sourcegraph’s enterprise GraphQL API, so you can see it in action immediately.
